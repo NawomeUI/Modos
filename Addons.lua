@@ -192,6 +192,9 @@ A.NECESARIOS = {
     -- (1.0.48) ElvUI y WeakAuras son la base de las dos UIs: en un personaje nuevo que los
     -- tenía apagados (Nawoma en el PTR, 07/12) no se ponía nada y /modos preset no podía
     { "ElvUI", "los marcos, el chat, las placas y el tooltip de la UI de Modos" },
+    -- (1.0.49) ElvUI_OptionsUI es un addon aparte y carga a pedido: Nawoma en el PTR lo
+    -- tenia apagado, asi que con ElvUI prendido igual no se abria /ec
+    { "ElvUI_OptionsUI", "la ventana de opciones de ElvUI (/ec)" },
     { "WeakAuras", "las auras de Modos (Mis CDs, la de tu clase, las alertas)" },
     { "MerfinPlus", "tus abalorios sobre tu marco (Equipped Items de Merfin) y las texturas de Merfin" },
     -- (1.0.36) en PvE los casteos del objetivo y del foco son de Quartz (si lo dejaste
@@ -221,7 +224,9 @@ function A.revisarNecesarios()
             elseif not prendido then
                 EnableAddOn(n)
                 l[#l + 1] = { nombre = n, que = "prendido", para = x[2] }
-            else
+            elseif not (IsAddOnLoadOnDemand and IsAddOnLoadOnDemand(n)) then
+                -- (1.0.49) los que cargan a pedido (ElvUI_OptionsUI) no estan cargados hasta
+                -- que alguien los pide: prendidos ya estan bien y no hay nada que avisar
                 l[#l + 1] = { nombre = n, que = motivo or "?", para = x[2] }
             end
         end

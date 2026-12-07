@@ -1,6 +1,6 @@
 # Modos: traspaso para seguir en otra conversación
 
-Actualizado: 07/12/2026, versión **1.0.48**. Esta carpeta (`_desarrollo`) no es parte del addon: WoW no la carga y no va en el zip que se entrega. Acá están lo que hace falta para seguir trabajando, las herramientas y las pruebas.
+Actualizado: 07/12/2026, versión **1.0.49**. Esta carpeta (`_desarrollo`) no es parte del addon: WoW no la carga y no va en el zip que se entrega. Acá están lo que hace falta para seguir trabajando, las herramientas y las pruebas.
 
 La historia de cada cambio desde la 1.0.15 está en los mensajes de commit del repo (`git log`). Desde la 1.0.25 explican qué pasaba, qué se cambió y por qué.
 
@@ -80,6 +80,11 @@ Nunca cambia de modo en combate. Tiene que servir para cualquier personaje y cla
 - Algunas cosas se aplican sobre las auras ya instaladas en cada carga, antes de que WeakAuras las arme. Por ejemplo el rojo fuera de rango (`Auras.lua`) y el brillo de los reactivos (`Reactivos.lua`).
 - Así sobreviven cuando un paquete se actualiza.
 
+**Addons necesarios (`A.NECESARIOS`).**
+- Los que tienen que estar prendidos sí o sí. Al entrar, si alguno está apagado, Modos lo prende y pide recargar. Si en Addons por modo lo dejaste en "Nunca", no se toca.
+- **Los que cargan a pedido** (`LoadOnDemand`, como ElvUI_OptionsUI) no están cargados hasta que alguien los pide, así que para esos alcanza con que estén prendidos. Si se suma uno a la lista sin tener eso en cuenta, avisa en cada carga que no cargó.
+- La prueba está en `pruebas/prueba_necesarios.lua`.
+
 **Perfiles por modo.**
 - **Cómo se llaman:** los perfiles propios son "Nombre - PvE" y "Nombre - PvP", **sin el reino**. Dos personajes con el mismo nombre en distintos reinos (por ejemplo, uno del PTR y el original) comparten esos perfiles. La parte privada de ElvUI sí lleva el reino.
 - **Quartz:** no copia el perfil propio del otro modo (`sinCopiarModo`).
@@ -117,10 +122,14 @@ Nunca cambia de modo en combate. Tiene que servir para cualquier personaje y cla
 | 1.0.46 | Los reactivos (Execute, Overpower, Revenge, Victory Rush, Hammer of Wrath, Kill Shot, Mongoose Bite, Counterattack, Riposte, Rune Strike) brillan en dorado cuando están listos, en la WA de clase y en Mis CDs |
 | 1.0.47 | En PvE, si no carga ninguna barra de casteo de la WA de clase (personaje sin talentos, talento que la WA no reconoce), tu casteo lo hace Quartz |
 | 1.0.48 | ElvUI y WeakAuras se prenden solos si están apagados (`A.NECESARIOS`). Pasó en un personaje nuevo del PTR: no se ponía la UI y `/modos preset` no podía |
+| 1.0.49 | ElvUI_OptionsUI también se prende solo: Nawoma lo tenía apagado, así que con ElvUI prendido igual no se abría `/ec`. Y los addons que cargan a pedido ya no avisan de gusto por no estar cargados |
 
 ## Pendiente
 
-- **Que pruebe en el juego** de la 1.0.42 a la 1.0.48. En el personaje del PTR: entrar, recargar cuando lo pida y, si algo quedó mal, `/modos preset`.
+- **Que pruebe en el juego** de la 1.0.42 a la 1.0.49. Ya quedó instalada la 1.0.49 en `G:\Chromie\ChromieCraft_3.3.5a` (antes tenía la 1.0.38, de ahí que nada de esto se hubiera visto todavía en esa PC).
+  - En Nawoma del PTR: entrar, recargar cuando lo pida y, si algo quedó mal, `/modos preset`.
+  - Nawoma no tiene nada en `ModosDB.pj`, así que entra como personaje nuevo: hay que tocar PvE o PvP en la barrita, o `/modos instalar`.
+  - Su `AddOns.txt` tenía ElvUI y ElvUI_OptionsUI apagados y quedaron prendidos a mano, con el original al lado como `AddOns.txt.respaldo-20261207`. Si el juego estaba abierto cuando se hizo, al salir lo reescribe y hay que volver a mirarlo.
 - **Ofrecido y no hecho:**
   - el brillo de los reactivos en las barras de acción (Bartender o Blizzard),
   - un brillo para los procs que potencian hechizos que siempre se pueden usar (Hot Streak, Art of War, Brain Freeze, Maelstrom a 5, Rime, etc.).
