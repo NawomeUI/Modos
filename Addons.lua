@@ -189,6 +189,10 @@ end
 -- marco) no sabe nada de los abalorios y no muestra ninguno ("MerfinPlus is not
 -- loaded" en el chat). Si está apagado, Modos lo prende y pide recargar.
 A.NECESARIOS = {
+    -- (1.0.48) ElvUI y WeakAuras son la base de las dos UIs: en un personaje nuevo que los
+    -- tenía apagados (Nawoma en el PTR, 07/12) no se ponía nada y /modos preset no podía
+    { "ElvUI", "los marcos, el chat, las placas y el tooltip de la UI de Modos" },
+    { "WeakAuras", "las auras de Modos (Mis CDs, la de tu clase, las alertas)" },
     { "MerfinPlus", "tus abalorios sobre tu marco (Equipped Items de Merfin) y las texturas de Merfin" },
     -- (1.0.36) en PvE los casteos del objetivo y del foco son de Quartz (si lo dejaste
     -- en "solo PvP" en Addons por modo, no se toca)
